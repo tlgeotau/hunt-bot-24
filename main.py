@@ -71,6 +71,15 @@ async def sync(ctx: commands.context.Context):
     except Exception as e:
         print(e)
 
+@bot.command()
+async def test(ctx, arg):
+    await ctx.send(arg)
+
+@bot.event
+async def on_message(message):
+    print(f'{message.content}')
+    await bot.process_commands(message)
+
 
 @bot.command()
 async def clear(ctx: commands.context.Context):

@@ -132,7 +132,7 @@ async def delete_puzzle(puzzle_id: str):
     return True
 
 
-async def get_leaderboard() -> List[tuple[str, int, datetime | None]]:
+async def get_leaderboard() -> List[tuple]:
     aconn = await psycopg.AsyncConnection.connect(DATABASE_URL)
     acur = aconn.cursor()
     await acur.execute("SET TIMEZONE to 'Australia/Sydney'")

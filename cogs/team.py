@@ -49,12 +49,12 @@ class Team(commands.GroupCog):
             )
             return
 
-        # additionally check that the name is not the same as the exec role
-        if team_name.lower() == EXEC_ID.lower():
-            await interaction.followup.send(
-                f'You cannot name yourself "{team_name}". Please choose a different team name.'
-            )
-            return
+        # additionally check that the name is not the same as the exec role - using ID instead of name
+        # if team_name.lower() == EXEC_ID.lower():
+        #     await interaction.followup.send(
+        #         f'You cannot name yourself "{team_name}". Please choose a different team name.'
+        #     )
+        #     return
 
         # if name not taken, add check for profanity and such
         team_role = await guild.create_role(name=team_name)

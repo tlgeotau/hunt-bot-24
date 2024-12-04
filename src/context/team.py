@@ -1,4 +1,6 @@
 import discord
+import os
+print(os.getcwd())
 
 from typing import List
 
@@ -30,9 +32,7 @@ async def get_team_channels(guild: discord.Guild, team_name: str):
 
 async def delete_roles_and_channels(
     roles: List[discord.Role],
-    channels: List[
-        discord.TextChannel | discord.VoiceChannel | discord.CategoryChannel
-    ],
+    channels: List,
 ):
     for role in roles:
         await role.delete()

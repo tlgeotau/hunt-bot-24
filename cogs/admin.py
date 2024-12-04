@@ -30,11 +30,11 @@ class Admin(commands.GroupCog):
     def __init__(self, bot: commands.Bot):
         self.bot = bot
 
-    def get_id(self, num: int, uni: str):
+    def get_id(self, num: int, round: str):
         if num > 9:
-            return f"{uni}-{num}"
+            return f"{round}-{num}"
         else:
-            return f"{uni}-0{num}"
+            return f"{round}-0{num}"
 
     @app_commands.command(name="create_puzzle", description="Create a new puzzle")
     @commands.has_role(EXEC_ID)
@@ -44,7 +44,7 @@ class Admin(commands.GroupCog):
         puzzle_name: str,
         puzzle_answer: str,
         puzzle_link: str,
-        uni: Literal["UTS", "UNSW", "USYD", "METAMETA"],
+        round: str,
         meta: bool = False,
         puzzle_author: str = "",
     ):
@@ -75,38 +75,38 @@ class Admin(commands.GroupCog):
 
         # check for metameta
         puzzle_id = ""
-        if uni == "METAMETA":
-            puzzle_id = uni
-            metameta = await get_puzzle(uni)
+        if round == "METAMETA":
+            puzzle_id = round
+            metameta = await get_puzzle(round)
 
             if metameta:
-                await interaction.followup.send(f"{uni} already exists!")
+                await interaction.followup.send(f"{round} already exists!")
                 return
 
         # if the puzzle is the meta, then skip these steps
         elif meta:
-            puzzle_id = f"{uni}-M"
+            puzzle_id = f"{round}-M"
 
             # check if meta already exists
             meta_puzz = await get_puzzle(puzzle_id)
             if meta_puzz:
                 await interaction.followup.send(
-                    f"Meta puzzle for {uni} already exists!"
+                    f"Meta puzzle for round {round} already exists!"
                 )
                 return
         else:
-            uni_puzzles = await get_puzzles_by_uni(uni)
+            uni_puzzles = await get_puzzles_by_uni(round)
             id_num = 1
             for puzz in uni_puzzles:
-                if puzz.puzzle_id == self.get_id(id_num, uni):
+                if puzz.puzzle_id == self.get_id(id_num, round):
                     id_num += 1
                 else:
                     break
 
-            puzzle_id = self.get_id(id_num, uni)
+            puzzle_id = self.get_id(id_num, round)
 
         await create_puzzle(
-            puzzle_id, puzzle_name, puzzle_answer, puzzle_author, puzzle_link, uni
+            puzzle_id, puzzle_name, puzzle_answer, puzzle_author, puzzle_link, round
         )
 
         await interaction.followup.send(
@@ -150,7 +150,7 @@ class Admin(commands.GroupCog):
         puzzles_embed = discord.Embed(
             colour=discord.Color.random(),
             title="List of Puzzles",
-            description="Puzzles sorted by uni.",
+            description="Puzzles sorted by round.",
         )
 
         puzzles_embed.add_field(name="IDs", value="\n".join(all_puzzle_ids))
