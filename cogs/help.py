@@ -48,6 +48,17 @@ class Help(commands.GroupCog):
 
         await interaction.followup.send(embed=help_embed, ephemeral=True)
 
+    # @app_commands.command(name="credits", description="Credits")
+    # async def help_command(self, interaction: discord.Interaction):
+    #     await interaction.response.defer(ephemeral=True)
+
+    #     help_embed = discord.Embed(title="Credits", description="\
+    #                          This bot is built upon the original work by @SkellyBG and @eluric.\n\
+    #                          Thank you to the original authors for their contributions!"
+    #                          )
+
+    #     await interaction.followup.send(embed=help_embed, ephemeral=True)
+
 
 async def setup(bot: commands.Bot):
     await bot.add_cog(Help(bot))

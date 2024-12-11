@@ -269,7 +269,7 @@ class Team(commands.GroupCog):
                 value=f"Hints are now unlimited! You have used {team.hints_used} hints.",
             )
         else:
-            max_hints = get_max_hints()
+            max_hints = await get_max_hints(team.team_name)
             next_hint_time = get_next_hint_time()
             info_embed.add_field(
                 name="Hint Status",

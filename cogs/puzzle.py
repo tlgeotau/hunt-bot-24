@@ -96,10 +96,11 @@ class Puzzle(commands.GroupCog):
         but some people still want to use the bot to solve puzzles.
         uncomment it if using this for another hunt
         """
-        # if not puzzle or not await can_access_puzzle(puzzle, player.team_name):
-        #     return await interaction.followup.send(
-        #         "No puzzle with the corresponding ID exists!"
-        #     )
+        if not puzzle or not await can_access_puzzle(puzzle, player.team_name):
+            return await interaction.followup.send(
+                "No puzzle with the corresponding ID exists!"
+            )
+        
         submissions = await find_submissions_by_discord_id_and_puzzle_id(
             player.discord_id, puzzle_id
         )
@@ -124,6 +125,8 @@ class Puzzle(commands.GroupCog):
 
         await increase_puzzles_solved(player.team_name)
 
+
+        # TODO fix
         # check if they have solved all the metas
         if puzzle_id == "UTS-M":
             await interaction.followup.send(
@@ -258,7 +261,7 @@ class Puzzle(commands.GroupCog):
             next_hint_time = get_next_hint_time()
             await interaction.followup.send(
                 "You have used up all your available hints! "
-                + f"Next hint at {next_hint_time}. A new hint is available every 2 hour."
+                + f"Next hint at {next_hint_time}. A new hint is available every day, or via completing challenges."
             )
 
             return
@@ -274,7 +277,7 @@ class Puzzle(commands.GroupCog):
         if hint_msg:
             hint_embed.add_field(name="Details", value=hint_msg)
 
-        await interaction.client.get_channel(config["ADMIN_CHANNEL_ID"]).send(
+        await interaction.client.get_channel(config["HINT_CHANNEL_ID"]).send(
             embed=hint_embed
         )
 

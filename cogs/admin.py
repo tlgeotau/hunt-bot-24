@@ -17,6 +17,7 @@ from src.queries.puzzle import (
 )
 from src.queries.player import get_player, remove_player, add_player
 from src.queries.team import get_team, get_team_members, remove_team
+from src.queries.challenge import create_challenge, get_challenges, get_all_challenges
 
 from src.config import config
 
@@ -261,6 +262,48 @@ class Admin(commands.GroupCog):
             f"{member.display_name} is now part of the {team_name}!", ephemeral=True
         )
 
+    @app_commands.command(name="create_challenge", description="Create a new puzzle")
+    @commands.has_role(EXEC_ID)
+    async def create_challenge(
+        self,
+        interaction: discord.Interaction,
+        challenge_name: str,
+        challenge_definition: str,
+    ):
+        await interaction.response.defer()
+        
+        list_of_challenges = await get_challenges()
+        num_challenges = len(list_of_challenges) +1
+
+        challenge_id = f"C-{num_challenges}"
+        await create_challenge(
+            challenge_id, challenge_name, challenge_definition
+        )
+
+        await interaction.followup.send(
+            f"Challenge {challenge_name} created! The ID for this challenge is {challenge_id}"
+        )
+
+    @app_commands.command(name="list_challenges", description="List all created challenges.")
+    @commands.has_role(EXEC_ID)
+    async def list_challenges(self, interaction: discord.Interaction):
+        await interaction.response.defer()
+
+        all_challenges = await get_all_challenges()
+        embed = discord.Embed(title="Challenges", color=discord.Color.greyple())
+
+        challenge_ids = []
+        challenge_name_links = []
+
+        for challenge in all_challenges:
+            
+            challenge_ids.append(challenge.challenge_id)
+            challenge_name_links.append(challenge.challenge_definition)
+
+        embed.add_field(name="ID", value="\n".join(challenge_ids), inline=True)
+        embed.add_field(name="Challenges", value="\n".join(challenge_name_links), inline=True)
+
+        await interaction.followup.send(embed=embed)
 
 async def setup(bot: commands.Bot):
     await bot.add_cog(Admin(bot))

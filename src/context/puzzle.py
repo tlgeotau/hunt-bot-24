@@ -5,7 +5,7 @@ from src.queries.puzzle import get_puzzles, get_completed_puzzles
 
 NUMBER_OF_FEEDERS = {"UTS": 4, "UNSW": 4, "USYD": 6}
 
-
+# TODO fix
 # the meat of the context. given a puzzle and a list of completed puzzle, determine if the puzzle is accessible yet
 # current logic:
 # all puzzles in a round are unlocked if the previous meta is completed (UTS is unlocked by default)

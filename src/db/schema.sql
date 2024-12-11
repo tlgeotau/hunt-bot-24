@@ -13,6 +13,8 @@ DROP TABLE IF EXISTS public.teams CASCADE;
 DROP TABLE IF EXISTS public.players CASCADE;
 DROP TABLE IF EXISTS public.puzzles CASCADE;
 DROP TABLE IF EXISTS public.submissions CASCADE;
+DROP TABLE IF EXISTS public.challenges CASCADE;
+DROP TABLE IF EXISTS public.challenge_submissions CASCADE;
 
 CREATE TABLE public.teams (
     team_name text PRIMARY KEY,
@@ -44,4 +46,18 @@ CREATE TABLE public.submissions (
     submission_time timestamptz NOT NULL,
     submission_answer text NOT NULL,
     submission_is_correct boolean NOT NULL
+);
+
+CREATE TABLE public.challenges (
+    challenge_id text PRIMARY KEY,  
+    challenge_name text NOT NULL,
+    challenge_definition text NOT NULL
+);
+
+CREATE TABLE public.challenge_submissions (
+    challenge_id text NOT NULL REFERENCES public.challenges ON DELETE CASCADE,  
+    team_name text NOT NULL REFERENCES public.teams ON DELETE CASCADE,
+    submission_time timestamptz NOT NULL,
+    submission_answer text NOT NULL,
+    submission_is_marked text DEFAULT 'unmarked' NOT NULL
 );

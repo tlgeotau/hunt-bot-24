@@ -5,6 +5,7 @@ print(os.getcwd())
 from typing import List
 
 from src.queries.player import get_player, remove_player
+from src.queries.challenge import get_challenges_with_status
 from src.queries.puzzle import get_finished_teams
 from src.queries.team import get_team, get_team_members, remove_team
 
@@ -15,12 +16,12 @@ from src.config import config
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
-SECONDS_BETWEEN_HINTS = 7200  # how many seconds between each new hint
+SECONDS_BETWEEN_HINTS = 86400  # how many seconds between each new hint
 SECONDS_IN_AN_HOUR = 3600
 HOURS_IN_A_DAY = 24
 
 
-async def get_team_channels(guild: discord.Guild, team_name: str):
+async def get_team_channels(guild: discord.Guild, team_name: str) -> list:
     team = await get_team(team_name)
 
     voice_channel = guild.get_channel(team.voice_channel_id)
@@ -82,7 +83,7 @@ async def remove_member_from_team(guild: discord.Guild, member: discord.Member):
     return "deleted"
 
 
-def get_max_hints():
+async def get_max_hints(team_name: str):
     now = datetime.now(tz=ZoneInfo("Australia/Sydney")) + timedelta(hours=1)
     start: datetime = config["HUNT_START_TIME"]
 
@@ -90,7 +91,9 @@ def get_max_hints():
         return 0
 
     time_difference = now - start
-    max_hints = int(time_difference.total_seconds()) // SECONDS_BETWEEN_HINTS
+    chall = await get_challenges_with_status(team_name, 'accepted')
+    extras = len(chall)
+    max_hints = int(time_difference.total_seconds()) // SECONDS_BETWEEN_HINTS + extras
 
     return max_hints
 
@@ -109,7 +112,7 @@ async def check_if_max_hints(team_name: str):
     # hints are given out 1 per hour
     # so total number of hints that would be available
     # is the same as the number of hours that have passed
-    total_hints = get_max_hints()
+    total_hints = await get_max_hints(team_name)
     if team.hints_used < total_hints:
         return False
 
@@ -121,7 +124,7 @@ def get_next_hint_time() -> str:
     start = config["HUNT_START_TIME"]
 
     if now < start:
-        return "10:15 16th of March"
+        return "10:15 14th of December"
 
     time_difference = now - start
     hints_available = time_difference.seconds // SECONDS_BETWEEN_HINTS

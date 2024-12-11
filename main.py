@@ -25,6 +25,7 @@ async def on_ready():
         traces_sample_rate=1.0,
         profiles_sample_rate=1.0,
     )
+    await bot.change_presence(activity=discord.Activity(type=discord.ActivityType.watching, name="over a puzzlehunt"))
     await load_cogs()
     await bot.tree.sync()
     print(f"Connected as {bot.user}.")
@@ -71,14 +72,14 @@ async def sync(ctx: commands.context.Context):
     except Exception as e:
         print(e)
 
-@bot.command()
-async def test(ctx, arg):
-    await ctx.send(arg)
+# @bot.command()
+# async def test(ctx, arg):
+#     await ctx.send(arg)
 
-@bot.event
-async def on_message(message):
-    print(f'{message.content}')
-    await bot.process_commands(message)
+# @bot.event
+# async def on_message(message):
+#     print(f'{message.content}')
+#     await bot.process_commands(message)
 
 
 @bot.command()
