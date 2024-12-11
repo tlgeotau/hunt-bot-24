@@ -128,36 +128,17 @@ class Puzzle(commands.GroupCog):
 
         # TODO fix
         # check if they have solved all the metas
-        if puzzle_id == "UTS-M":
+        if puzzle_id == "R1-M":
             await interaction.followup.send(
-                f"With the {puzzle.puzzle_answer.upper()}, you can now bait out the Antipuzzler for the showdown whenever you want! But, you're not quite strong enough to take them on yet, so you continue your adventure."
-            )
-
-            # the following is part of an exec's puzzle
-            guild = interaction.guild
-            team = await get_team(player.team_name)
-            team_members = await get_team_members(player.team_name)
-            vv_role = guild.get_role(config["VV_ROLE_ID"])
-
-            for member in team_members:
-                discord_member = guild.get_member(member.discord_id)
-                await discord_member.add_roles(vv_role)
-
-            return
-
-        elif puzzle_id == "USYD-M":
-            await interaction.followup.send(
-                f"Now equipped with a {puzzle.puzzle_answer.upper()}, you'll be able to scout for all resources for the fight and detect if the Antipuzzler is getting too close! But you need something else before the final showdown..."
+                f"The answer was {puzzle.puzzle_answer.upper()}"
             )
             return
 
-        elif puzzle_id == "UNSW-M":
+        elif puzzle_id == "R2-M":
             await interaction.followup.send(
-                f"Nobody fights alone! You'll need the help from some {puzzle.puzzle_answer.upper()} to take down the Antipuzzler. You are ready for the final showdown..."
+                f"You did it {puzzle.puzzle_answer.upper()}"
             )
-            return
 
-        elif puzzle_id == "METAMETA":
             team = await get_team(player.team_name)
 
             victory_embed = discord.Embed(

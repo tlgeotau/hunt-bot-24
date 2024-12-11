@@ -3,7 +3,7 @@ from src.models.puzzle import Puzzle
 from src.queries.puzzle import get_puzzles, get_completed_puzzles
 
 
-NUMBER_OF_FEEDERS = {"UTS": 4, "UNSW": 4, "USYD": 6}
+NUMBER_OF_FEEDERS = {"1": 8, "2": 7}
 
 # TODO fix
 # the meat of the context. given a puzzle and a list of completed puzzle, determine if the puzzle is accessible yet
@@ -13,50 +13,32 @@ NUMBER_OF_FEEDERS = {"UTS": 4, "UNSW": 4, "USYD": 6}
 # solver must have solved all feeders to get the meta
 # all meta solved to get the metameta
 def can_access_puzzle_context(puzzle: Puzzle, completed_puzzles: List[Puzzle]) -> bool:
-    if puzzle.uni == "UTS" and puzzle.puzzle_id != "UTS-M":
-        return True
+    score = len(completed_puzzles)
 
-    if (
-        puzzle.puzzle_id == "UTS-M"
-        and len([puzzle for puzzle in completed_puzzles if puzzle.uni == "UTS"])
-        >= NUMBER_OF_FEEDERS["UTS"]
-    ):
-        return True
+    reqs = {
+        "R1-01": 0,
+        "R1-02": 0,
+        "R1-03": 0,
+        "R1-04": 0,
+        "R1-05": 1,
+        "R1-06": 2,
+        "R1-07": 3,
+        "R1-08": 5,
+        "R1-M": 8,
+        "R2-01": 9,
+        "R2-02": 9,
+        "R2-03": 9,
+        "R2-04": 10,
+        "R2-05": 11,
+        "R2-06": 12,
+        "R2-07": 13,
+        "R2-M": 16
+    }
 
-    if (
-        puzzle.uni == "USYD"
-        and puzzle.puzzle_id != "USYD-M"
-        and any([puzzle.puzzle_id == "UTS-M" for puzzle in completed_puzzles])
-    ):
+    if score >= reqs[puzzle.puzzle_id]:
         return True
-
-    if (
-        puzzle.puzzle_id == "USYD-M"
-        and len([puzzle for puzzle in completed_puzzles if puzzle.uni == "USYD"])
-        >= NUMBER_OF_FEEDERS["USYD"]
-    ):
-        return True
-
-    if (
-        puzzle.uni == "UNSW"
-        and puzzle.puzzle_id != "UNSW-M"
-        and any([puzzle.puzzle_id == "USYD-M" for puzzle in completed_puzzles])
-    ):
-        return True
-
-    if (
-        puzzle.puzzle_id == "UNSW-M"
-        and len([puzzle for puzzle in completed_puzzles if puzzle.uni == "UNSW"])
-        >= NUMBER_OF_FEEDERS["UNSW"]
-    ):
-        return True
-
-    if puzzle.puzzle_id == "METAMETA" and any(
-        [puzzle.puzzle_id == "UNSW-M" for puzzle in completed_puzzles]
-    ):
-        return True
-
-    return False
+    else:
+        return False
 
 
 async def can_access_puzzle(puzzle: Puzzle, team_name: str) -> bool:
@@ -73,10 +55,8 @@ async def get_accessible_puzzles(team_name: str) -> List[Puzzle]:
             if can_access_puzzle_context(puzzle, completed_puzzles)
         ],
         key=lambda p: (
-            p.uni != "UTS",
-            p.uni != "USYD",
-            p.uni != "UNSW",
-            p.uni != "METAMETA",
+            p.uni != "1",
+            p.uni != "2",
             p.puzzle_id,
         ),
     )
