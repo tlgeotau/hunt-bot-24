@@ -164,13 +164,14 @@ class Puzzle(commands.GroupCog):
             return
 
         puzzles_solved = await get_completed_puzzles(player.team_name)
-        
+
         if len(puzzles_solved) == 8:
             await interaction.followup.send("The submitted answer is ...CORRECT! You can now access the Round 1 meta.")
         if len(puzzles_solved) == 16:
             await interaction.followup.send("The submitted answer is ...CORRECT! You can now access the Round 2 meta.")
+        else:
 
-        await interaction.followup.send("The submitted answer is ...CORRECT!")
+            await interaction.followup.send("The submitted answer is ...CORRECT!")
 
     @app_commands.command(name="list", description="List the available puzzles")
     @in_team_channel
