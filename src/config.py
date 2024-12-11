@@ -15,7 +15,7 @@ config: dict = {
     "VICTOR_TEXT_CHANNEL_ID": int(os.environ["VICTOR_TEXT_CHANNEL_ID"]),
     "EXEC_ID": int(os.environ["EXEC_ID"]),
     "HUNT_START_TIME": datetime(
-        2024, 12, 7, 12, 15, 00, tzinfo=ZoneInfo("Australia/Sydney")
+        2024, 12, 14, 12, 15, 00, tzinfo=ZoneInfo("Australia/Sydney")
     ),
     "VV_ROLE_ID": 1217654330912411659,
 }
