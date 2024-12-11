@@ -124,7 +124,7 @@ def get_next_hint_time() -> str:
     start = config["HUNT_START_TIME"]
 
     if now < start:
-        return "12:15 11th of December"
+        return "12:15 14th of December"
 
     time_difference = now - start
     hints_available = time_difference.seconds // SECONDS_BETWEEN_HINTS + 1
