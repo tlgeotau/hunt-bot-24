@@ -126,17 +126,16 @@ class Puzzle(commands.GroupCog):
         await increase_puzzles_solved(player.team_name)
 
 
-        # TODO fix
         # check if they have solved all the metas
         if puzzle_id == "R1-M":
             await interaction.followup.send(
-                f"The answer was {puzzle.puzzle_answer.upper()}"
+                f"Access granted to the internet. You can now {puzzle.puzzle_answer.upper()}!"
             )
             return
 
         elif puzzle_id == "R2-M":
             await interaction.followup.send(
-                f"You did it {puzzle.puzzle_answer.upper()}"
+                f"You take {puzzle.puzzle_answer.upper()} and make it out of the internet. Welcome back!"
             )
 
             team = await get_team(player.team_name)
@@ -164,25 +163,8 @@ class Puzzle(commands.GroupCog):
             )
             return
 
-        completed_puzzles = await get_completed_puzzles(player.team_name)
-        # we must have submitted a puzzle correctly at this point
-        # if so, we can check if the number of puzzles completed is
-        # UTS - 4, USYD - 11 (4 + 1 + 6), or UNSW - 16 (4 + 1 + 6 + 1 + 4) respectively
-        num_of_puzzles_completed = len(completed_puzzles)
-        if num_of_puzzles_completed == 4:
-            await interaction.followup.send(
-                "The submitted answer is ...CORRECT! The meta for UTS is now unlocked!"
-            )
-        elif num_of_puzzles_completed == 11:
-            await interaction.followup.send(
-                "The submitted answer is ...CORRECT! The meta for USYD is now unlocked!"
-            )
-        elif num_of_puzzles_completed == 16:
-            await interaction.followup.send(
-                "The submitted answer is ...CORRECT! The meta for UNSW is now unlocked!"
-            )
-        else:
-            await interaction.followup.send("The submitted answer is ...CORRECT!")
+
+        await interaction.followup.send("The submitted answer is ...CORRECT!")
 
     @app_commands.command(name="list", description="List the available puzzles")
     @in_team_channel
@@ -195,8 +177,8 @@ class Puzzle(commands.GroupCog):
             )
 
         player = await get_player(interaction.user.id)
-        # puzzles = await get_accessible_puzzles(player.team_name)
-        puzzles = await get_puzzles()
+        puzzles = await get_accessible_puzzles(player.team_name)
+        # puzzles = await get_puzzles()
         embed = discord.Embed(title="Current Puzzles", color=discord.Color.greyple())
 
         puzzle_ids = []

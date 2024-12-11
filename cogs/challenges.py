@@ -76,7 +76,7 @@ class JuryView(View):
         )
         team = await get_team(self.team_name)
         await interaction.client.get_channel(team.text_channel_id).send(
-            f"Your submission for the challenge {self.challenge_id} has been declined :( (pls try again)"
+            f"Your submission for the challenge {self.challenge_id} has been declined (pls try again)"
         )
 
 
@@ -187,7 +187,7 @@ class Challenge(commands.GroupCog):
             if any([challenge_submission.challenge_id == challenge.challenge_id for challenge_submission in done]):
                 challenge_statuses.append(":white_check_mark:")
             elif any([challenge_submission.challenge_id == challenge.challenge_id for challenge_submission in pending]):
-                challenge_statuses.append(":wireless:")
+                challenge_statuses.append(":hourglass:")
             elif any([challenge_submission.challenge_id == challenge.challenge_id for challenge_submission in rejected]):
                 challenge_statuses.append(":negative_squared_cross_mark:")
             else:

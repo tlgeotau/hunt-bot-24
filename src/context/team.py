@@ -124,12 +124,12 @@ def get_next_hint_time() -> str:
     start = config["HUNT_START_TIME"]
 
     if now < start:
-        return "10:15 14th of December"
+        return "12:15 11th of December"
 
     time_difference = now - start
-    hints_available = time_difference.seconds // SECONDS_BETWEEN_HINTS
+    hints_available = time_difference.seconds // SECONDS_BETWEEN_HINTS + 1
 
     next_hint_time = config["HUNT_START_TIME"] + timedelta(
-        hours=hints_available * 2 + (SECONDS_BETWEEN_HINTS // SECONDS_IN_AN_HOUR) - 1
+        hours=hints_available * 24
     )
     return next_hint_time.strftime("%H:%M")

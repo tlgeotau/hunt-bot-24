@@ -3,7 +3,7 @@ from src.models.puzzle import Puzzle
 from src.queries.puzzle import get_puzzles, get_completed_puzzles
 
 
-NUMBER_OF_FEEDERS = {"1": 8, "2": 7}
+NUMBER_OF_FEEDERS = {"R1": 8, "R2": 7}
 
 # TODO fix
 # the meat of the context. given a puzzle and a list of completed puzzle, determine if the puzzle is accessible yet
@@ -55,8 +55,8 @@ async def get_accessible_puzzles(team_name: str) -> List[Puzzle]:
             if can_access_puzzle_context(puzzle, completed_puzzles)
         ],
         key=lambda p: (
-            p.uni != "1",
-            p.uni != "2",
+            p.uni != "R1",
+            p.uni != "R2",
             p.puzzle_id,
         ),
     )
