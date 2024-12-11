@@ -89,7 +89,7 @@ class Challenge(commands.GroupCog):
     @app_commands.command(name="submit", description="Submit your challenge task")
     @in_team_channel
     async def submit_answer(
-        self, interaction: discord.Interaction, challenge_id: str, answer: str
+        self, interaction: discord.Interaction, challenge_id: str, challenge_submission: str
     ):
         await interaction.response.defer()
 
@@ -119,7 +119,7 @@ class Challenge(commands.GroupCog):
             player.team_name, 'unmarked'
         )
 
-        if pending_submissions:
+        if any([challenge_id == submission.challenge_id for submission in pending_submissions]):
             return await interaction.followup.send(
                 "You already have a pending submission for this challenge! Please wait for verification."
             )
@@ -128,7 +128,7 @@ class Challenge(commands.GroupCog):
             challenge_id,
             player.team_name,
             datetime.now(tz=ZoneInfo("Australia/Sydney")),
-            answer)
+            challenge_submission)
         
         challenge_embed = discord.Embed(
             colour=discord.Color.dark_purple(),
@@ -136,7 +136,7 @@ class Challenge(commands.GroupCog):
             description=f"**Challenge Name:** {challenge.challenge_name}",
         )
 
-        challenge_embed.add_field(name="Submission", value=answer)
+        challenge_embed.add_field(name="Submission", value=challenge_submission)
 
 
         
