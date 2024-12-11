@@ -11,26 +11,24 @@ DATABASE_URL = config["DATABASE_URL"]
 
 async def seed_puzzles():
     sample_puzzles = [
-        Puzzle("UTS-01", "UTS Puz1", "uts1", "skelly", "tiny.cc/puz", "UTS"),
-        Puzzle("UTS-02", "UTS Puz2", "uts2", "skelly", "tiny.cc/puz", "UTS"),
-        Puzzle("UTS-03", "UTS Puz3", "uts3", "skelly", "tiny.cc/puz", "UTS"),
-        Puzzle("UTS-04", "UTS Puz4", "uts4", "skelly", "tiny.cc/puz", "UTS"),
-        Puzzle("UTS-M", "UTS PuzM", "utsm", "skelly", "tiny.cc/puz", "UTS"),
-        Puzzle("USYD-01", "USYD Puz1", "usyd1", "simon", "tiny.cc/puz", "USYD"),
-        Puzzle("USYD-02", "USYD Puz2", "usyd2", "simon", "tiny.cc/puz", "USYD"),
-        Puzzle("USYD-03", "USYD Puz3", "usyd3", "simon", "tiny.cc/puz", "USYD"),
-        Puzzle("USYD-04", "USYD Puz4", "usyd4", "simon", "tiny.cc/puz", "USYD"),
-        Puzzle("USYD-05", "USYD Puz5", "usyd5", "simon", "tiny.cc/puz", "USYD"),
-        Puzzle("USYD-06", "USYD Puz6", "usyd6", "simon", "tiny.cc/puz", "USYD"),
-        Puzzle("USYD-M", "USYD PuzM", "usydm", "simon", "tiny.cc/puz", "USYD"),
-        Puzzle("UNSW-01", "UNSW Puz1", "unsw1", "timothy", "tiny.cc/puz", "UNSW"),
-        Puzzle("UNSW-02", "UNSW Puz2", "unsw2", "timothy", "tiny.cc/puz", "UNSW"),
-        Puzzle("UNSW-03", "UNSW Puz3", "unsw3", "timothy", "tiny.cc/puz", "UNSW"),
-        Puzzle("UNSW-04", "UNSW Puz4", "unsw4", "timothy", "tiny.cc/puz", "UNSW"),
-        Puzzle("UNSW-M", "UNSW PuzM", "unswm", "timothy", "tiny.cc/puz", "UNSW"),
-        Puzzle(
-            "METAMETA", "Meta Meta", "youwin", "everyone <3", "tiny.cc/puz", "METAMETA"
-        ),
+        Puzzle("R1-01", "UTS Puz1", "a", "skelly", "tiny.cc/puz", "R1"),
+        Puzzle("R1-02", "UTS Puz2", "b", "skelly", "tiny.cc/puz", "R1"),
+        Puzzle("R1-03", "UTS Puz3", "c", "skelly", "tiny.cc/puz", "R1"),
+        Puzzle("R1-04", "UTS Puz4", "d", "skelly", "tiny.cc/puz", "R1"),
+        Puzzle("R1-05", "UTS PuzM", "e", "skelly", "tiny.cc/puz", "R1"),
+        Puzzle("R1-06", "USYD Puz1", "f", "simon", "tiny.cc/puz", "R1"),
+        Puzzle("R1-07", "USYD Puz2", "g", "simon", "tiny.cc/puz", "R1"),
+        Puzzle("R1-08", "USYD Puz3", "h", "simon", "tiny.cc/puz", "R1"),
+        Puzzle("R1-M", "UNSW PuzM", "i", "timothy", "tiny.cc/puz", "R1"),
+        Puzzle("R2-01", "USYD Puz4", "j", "simon", "tiny.cc/puz", "R2"),
+        Puzzle("R2-02", "USYD Puz5", "k", "simon", "tiny.cc/puz", "R2"),
+        Puzzle("R2-03", "USYD Puz6", "l", "simon", "tiny.cc/puz", "R2"),
+        Puzzle("R2-04", "USYD PuzM", "m", "simon", "tiny.cc/puz", "R2"),
+        Puzzle("R2-05", "UNSW Puz1", "n", "timothy", "tiny.cc/puz", "R2"),
+        Puzzle("R2-06", "UNSW Puz2", "o", "timothy", "tiny.cc/puz", "R2"),
+        Puzzle("R2-07", "UNSW Puz3", "p", "timothy", "tiny.cc/puz", "R2"),
+        Puzzle("R2-M", "UNSW Puz4", "q", "timothy", "tiny.cc/puz", "R2"),
+        
     ]
 
     sample_teams = [
