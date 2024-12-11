@@ -163,8 +163,8 @@ class Puzzle(commands.GroupCog):
             )
             return
 
-        team = await get_team(player.team_name)
-        puzzles_solved = await get_completed_puzzles(team)
+        puzzles_solved = await get_completed_puzzles(player.team_name)
+        
         if len(puzzles_solved) == 8:
             await interaction.followup.send("The submitted answer is ...CORRECT! You can now access the Round 1 meta.")
         if len(puzzles_solved) == 16:
