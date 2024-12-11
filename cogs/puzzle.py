@@ -129,13 +129,13 @@ class Puzzle(commands.GroupCog):
         # check if they have solved all the metas
         if puzzle_id == "R1-M":
             await interaction.followup.send(
-                f"Access granted to the internet. You can now {puzzle.puzzle_answer.upper()}!"
+                f"Access granted to the Internet. You can now {puzzle.puzzle_answer.upper()}!"
             )
             return
 
         elif puzzle_id == "R2-M":
             await interaction.followup.send(
-                f"You take {puzzle.puzzle_answer.upper()} and make it out of the internet. Welcome back!"
+                f"You take {puzzle.puzzle_answer.upper()} and make it out of the Internet. Welcome back!"
             )
 
             team = await get_team(player.team_name)
@@ -163,6 +163,12 @@ class Puzzle(commands.GroupCog):
             )
             return
 
+        team = await get_team(player.team_name)
+        puzzles_solved = await get_completed_puzzles(team)
+        if len(puzzles_solved) == 8:
+            await interaction.followup.send("The submitted answer is ...CORRECT! You can now access the Round 1 meta.")
+        if len(puzzles_solved) == 16:
+            await interaction.followup.send("The submitted answer is ...CORRECT! You can now access the Round 2 meta.")
 
         await interaction.followup.send("The submitted answer is ...CORRECT!")
 

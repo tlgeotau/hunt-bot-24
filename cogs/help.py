@@ -47,17 +47,18 @@ class Help(commands.GroupCog):
         help_embed.add_field(name="Puzzle", value="\n".join(puzzle_commands))
 
         await interaction.followup.send(embed=help_embed, ephemeral=True)
+        return
 
-    # @app_commands.command(name="credits", description="Credits")
-    # async def help_command(self, interaction: discord.Interaction):
-    #     await interaction.response.defer(ephemeral=True)
+    @app_commands.command(name="credits", description="Credits")
+    async def credit_command(self, interaction: discord.Interaction):
+        await interaction.response.defer(ephemeral=True)
 
-    #     help_embed = discord.Embed(title="Credits", description="\
-    #                          This bot is built upon the original work by @SkellyBG and @eluric.\n\
-    #                          Thank you to the original authors for their contributions!"
-    #                          )
+        help_embed = discord.Embed(title="Credits", description="\
+                             This bot is built upon the original work by @SkellyBG and @eluric.\n\
+                             Thank you to the original authors for their contributions!"
+                             )
 
-    #     await interaction.followup.send(embed=help_embed, ephemeral=True)
+        await interaction.followup.send(embed=help_embed, ephemeral=True)
 
 
 async def setup(bot: commands.Bot):
