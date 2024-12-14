@@ -93,7 +93,7 @@ async def get_max_hints(team_name: str):
     time_difference = now - start
     chall = await get_challenges_with_status(team_name, 'accepted')
     extras = len(chall)
-    max_hints = int(time_difference.total_seconds()) // SECONDS_BETWEEN_HINTS + extras
+    max_hints = int(time_difference.total_seconds()) // SECONDS_BETWEEN_HINTS + extras + 1
 
     return max_hints
 
