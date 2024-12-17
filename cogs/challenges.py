@@ -34,7 +34,7 @@ HUNT_START_TIME: datetime = config["HUNT_START_TIME"]
 
 class JuryView(View):
     def __init__(self, team_name, challenge_id, challenge_embed):
-        super().__init__()
+        super().__init__(timeout=None)
         self.team_name = team_name
 
         self.challenge_id = challenge_id
@@ -137,9 +137,6 @@ class Challenge(commands.GroupCog):
         )
 
         challenge_embed.add_field(name="Submission", value=challenge_submission)
-
-
-        
 
         await interaction.client.get_channel(config["CHALLENGE_CHANNEL_ID"]).send(
             embed=challenge_embed, view=JuryView(player.team_name, challenge.challenge_id, challenge_embed)
