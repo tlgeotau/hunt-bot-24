@@ -14,7 +14,7 @@ def get_all_submissions():
     outputquery = "COPY ({0}) TO STDOUT WITH CSV HEADER".format(query)
 
     with open('submissions.csv', 'w') as f:
-        cur.copy_expert(outputquery, f)
+        cur.copy(outputquery, f)
 
     conn.close()
 
@@ -29,7 +29,7 @@ def get_all_challenge_submissions():
     outputquery = "COPY ({0}) TO STDOUT WITH CSV HEADER".format(query)
 
     with open('challenge_submissions.csv', 'w') as f:
-        cur.copy_expert(outputquery, f)
+        cur.copy(outputquery, f)
 
     conn.close()
 
@@ -44,7 +44,7 @@ def get_all_teams():
     outputquery = "COPY ({0}) TO STDOUT WITH CSV HEADER".format(query)
 
     with open('submissions.csv', 'w') as f:
-        cur.copy_expert(outputquery, f)
+        cur.copy(outputquery, f)
 
     conn.close()
 
