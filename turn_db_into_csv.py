@@ -11,7 +11,7 @@ def get_all_submissions():
         SELECT * FROM public.submissions
     '''
 
-    outputquery = "COPY ({0}) TO STDOUT WITH CSV HEADER".format(query)
+    outputquery = "COPY public.submissions TO STDOUT WITH CSV HEADER".format(query)
 
     with open('submissions.csv', 'w') as f:
         cur.copy(outputquery, f)
@@ -26,7 +26,7 @@ def get_all_challenge_submissions():
         SELECT * FROM public.challenge_submissions
     '''
 
-    outputquery = "COPY ({0}) TO STDOUT WITH CSV HEADER".format(query)
+    outputquery = "COPY public.challenge_submissions TO STDOUT WITH CSV HEADER".format(query)
 
     with open('challenge_submissions.csv', 'w') as f:
         cur.copy(outputquery, f)
@@ -41,7 +41,7 @@ def get_all_teams():
         SELECT * FROM public.teams
     '''
 
-    outputquery = "COPY ({0}) TO STDOUT WITH CSV HEADER".format(query)
+    outputquery = "COPY public.teams TO STDOUT WITH CSV HEADER".format(query)
 
     with open('submissions.csv', 'w') as f:
         cur.copy(outputquery, f)
